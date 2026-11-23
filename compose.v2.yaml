@@ -1,0 +1,53 @@
+name: virtual-ai-v2
+
+x-v2-common: &v2-common
+  image: virtual-ai-backend:v2-candidate-397
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+  restart: "no"
+  networks:
+    - v2-isolated
+  environment:
+    DB_HOST: ${V2_DB_HOST:?V2_DB_HOST_required}
+    DB_PORT: ${V2_DB_PORT:-5432}
+    DB_NAME: ${V2_DB_NAME:?V2_DB_NAME_required}
+    DB_USER: ${V2_DB_USER:?V2_DB_USER_required}
+    DB_PASSWORD: ${V2_DB_PASSWORD:?V2_DB_PASSWORD_required}
+    OLLAMA_URL: ${V2_OLLAMA_URL:?V2_OLLAMA_URL_required}
+    OLLAMA_MODEL: ${V2_OLLAMA_MODEL:-qwen3:8b}
+    EMBEDDING_MODEL: ${V2_EMBEDDING_MODEL:-qwen3-embedding:0.6b}
+    VIRTUAL_AI_ADMIN_API_KEY: ${V2_ADMIN_API_KEY:?V2_ADMIN_API_KEY_required}
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  pids_limit: 128
+  mem_limit: 512m
+
+services:
+  backend:
+    <<: *v2-common
+    profiles:
+      - v2-api
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+
+  memory-worker:
+    <<: *v2-common
+    profiles:
+      - v2-worker
+    command:
+      - python
+      - -m
+      - app.memory_worker_runner
+
+networks:
+  v2-isolated:
+    driver: bridge
+    internal: true
