@@ -1,0 +1,277 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #f5f5ff;
+  background: #0b0d17;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.app {
+  height: 100vh;
+  max-width: 1440px;
+  margin: auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: 56px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5479;
+}
+
+.status {
+  margin-left: auto;
+  color: #9a9bb4;
+  font-size: 11px;
+}
+
+.stage {
+  min-height: 0;
+  border: 1px solid #35314f;
+  border-radius: 20px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #343052,
+    #131522 70%
+  );
+  display: grid;
+  place-items: center;
+}
+
+.avatar-placeholder {
+  text-align: center;
+  padding: 24px;
+}
+
+.avatar-symbol {
+  font-size: 100px;
+  color: #bba6ff;
+}
+
+.avatar-placeholder h1 {
+  font-size: 32px;
+}
+
+.avatar-placeholder p {
+  color: #a9a4c2;
+}
+
+.stage-badge {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid #655781;
+  border-radius: 100px;
+  color: #c5b9df;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.chat {
+  min-height: 0;
+  border: 1px solid #35314f;
+  border-radius: 20px;
+  background: #171927;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chat-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #c3b4ff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.chat-count {
+  color: #88879e;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.chat-messages {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 2px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 12px;
+  background: #222436;
+  border: 1px solid #34354c;
+}
+
+.message-user {
+  background: #29243e;
+  border-color: #51436e;
+}
+
+.message-system {
+  background: #1c2230;
+  border-color: #344357;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 10px;
+  color: #9b99ae;
+}
+
+.message-author {
+  color: #c3b4ff;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.message-user .message-author {
+  color: #8dcaff;
+}
+
+.message-system .message-author {
+  color: #9fa7ba;
+}
+
+.message-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.chat-composer {
+  border: 1px solid #49435e;
+  border-radius: 12px;
+  background: #111320;
+  padding: 10px;
+}
+
+.chat-composer textarea {
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f5f5ff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chat-composer textarea::placeholder {
+  color: #8c8aa3;
+}
+
+.composer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.composer-bottom span {
+  color: #828096;
+  font-size: 10px;
+}
+
+.composer-bottom button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 15px;
+  color: white;
+  background: #7956d8;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.composer-bottom button:hover:not(:disabled) {
+  background: #9270ef;
+}
+
+.composer-bottom button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px minmax(320px, 45vh) 460px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .header {
+    grid-column: 1;
+  }
+}
+/* STEP 485: Broadcast player 16:9 layout */
+
+.stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  overflow: hidden;
+  align-self: center;
+}
+
+.live2d-preview,
+.live2d-preview iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-rows: 56px auto 460px;
+  }
+
+  .stage {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
