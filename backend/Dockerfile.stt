@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PIP_NO_CACHE_DIR=1
+ENV HF_HUB_DISABLE_TELEMETRY=1
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    "faster-whisper>=1.1,<2.0"
+
+COPY app/speech_to_text.py /app/app/speech_to_text.py
+COPY app/whisper_stt.py /app/app/whisper_stt.py
+
+CMD ["python", "-c", "from app.whisper_stt import FasterWhisperEngine; print('STT_RUNTIME_READY')"]
